@@ -5,6 +5,16 @@ export const vlogFilters = ['全部', '世界巡演', '世界巡玩', '开箱', 
 
 export const vlogs = [
   {
+    bvid: 'BV1zTyyzHEs5',
+    number: 53,
+    title: '自由的你 MV 幕后花絮',
+    series: '自由的你',
+    group: '幕后',
+    date: '2026-11-27',
+    duration: '15:12',
+    cover: '/covers/vlog/free-you-bts.jpg',
+  },
+  {
     bvid: 'BV1xPx968EdE',
     number: 52,
     title: 'I AM GLORIA 世界巡演 之 完美撒花！！！',
