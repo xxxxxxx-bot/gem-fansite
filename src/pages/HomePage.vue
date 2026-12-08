@@ -11,7 +11,7 @@ const featuredAlbums = ['启示录', '摩天动物园', 'Xposed', '新的心跳'
   })
   .filter(Boolean)
 
-// 《自由的你》上线倒计时
+// 新歌上线倒计时（目标时间见 site.js 的 newRelease.targetISO）
 const now = ref(Date.now())
 let timer = null
 onMounted(() => {
@@ -107,26 +107,24 @@ const countdown = computed(() => {
             <p class="whitespace-pre-line text-[13px] leading-[1.9] text-cream/65">{{ newRelease.fullIntro }}</p>
           </div>
           <p class="mt-5 text-sm font-bold tracking-wider text-lilac">「{{ newRelease.quote }}」</p>
-          <p class="mt-3 text-xs leading-relaxed text-muted/80">
-            词曲：G.E.M.邓紫棋 · 制作 / 编曲：李荣浩 · 一个用 AI 建成的应援站，正在等一首关于 AI 时代的歌。
-          </p>
+          <p class="mt-3 text-xs leading-relaxed text-muted/80">{{ newRelease.credits }}</p>
           <div class="mt-6 flex gap-4">
             <a
               :href="newRelease.biliUrl"
               target="_blank"
               rel="noopener noreferrer"
-              title="前往 B 站观看《自由的你》官方歌词版（4K）"
+              :title="`前往 B 站观看《${newRelease.title}》官方 MV`"
               class="group relative block w-44 overflow-hidden rounded-xl border border-white/15"
             >
               <img
                 :src="newRelease.cover"
-                alt="B 站《自由的你》"
+                :alt="`B 站《${newRelease.title}》`"
                 class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-110"
               />
               <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10"></div>
               <div class="relative flex h-24 flex-col items-center justify-center px-2 text-center">
                 <span class="text-sm font-black text-cream drop-shadow">B 站已上线</span>
-                <span class="mt-0.5 text-[10px] tracking-widest text-cream/70">去听《自由的你》</span>
+                <span class="mt-0.5 text-[10px] tracking-widest text-cream/70">去听《{{ newRelease.title }}》</span>
               </div>
             </a>
             <a
@@ -138,7 +136,7 @@ const countdown = computed(() => {
             >
               <img
                 :src="newRelease.cover"
-                alt="YouTube《自由的你》"
+                :alt="`YouTube《${newRelease.title}》`"
                 class="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-110"
               />
               <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/10"></div>
@@ -163,11 +161,11 @@ const countdown = computed(() => {
                 <p class="mt-1 text-[10px] tracking-[0.3em] text-muted">{{ u.label }}</p>
               </div>
             </div>
-            <p class="mt-4 text-right text-xs tracking-widest text-muted">距离《自由的你》上线</p>
+            <p class="mt-4 text-right text-xs tracking-widest text-muted">距离《{{ newRelease.title }}》上线</p>
           </template>
           <div v-else class="rounded-2xl border border-gold/40 bg-black/30 px-8 py-6 text-center">
             <p class="text-gradient-gold text-2xl font-black">已全平台上线</p>
-            <p class="mt-1 text-xs text-muted">去听听《自由的你》吧</p>
+            <p class="mt-1 text-xs text-muted">去听听《{{ newRelease.title }}》吧</p>
           </div>
         </div>
       </div>
